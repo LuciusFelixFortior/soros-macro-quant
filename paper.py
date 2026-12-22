@@ -12,6 +12,8 @@ from __future__ import annotations
 import csv, json, math, os, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone
 HERE=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0,HERE)
+import analytics  # risk metrics for the report (read-only, simulation only)
 CONFIG=json.load(open(os.path.join(HERE,"config.json"),encoding="utf-8"))
 INITIAL=5000.0; REBALANCE_BAND=0.03
 
@@ -179,14 +181,33 @@ def main():
     rows.sort(key=lambda r:-r[1])
     lines=[f"# {CONFIG['name']}","",f"- Updated (UTC): {when} | Runs: {state['runs']} | Inception: {state['inception']}",
            f"- 10 strategies x $5,000 paper. Leader: **{rows[0][0]['name']} ${rows[0][1]:,.2f}**","",
-           "| # | Strategy | Equity | Return | Cash | Positions | Trades this run |","|---|---|---|---|---|---|---|"]
+           "| # | Strategy | Equity | P&L | Return | MaxDD | Fees paid | Gross | Cash | Positions | Trades this run |","|---|---|---|---|---|---|---|---|---|---|---|"]
+    risk=analytics.summarize(os.path.join(HERE,"ledger.csv"),os.path.join(HERE,"trades.csv"),INITIAL)
     for i,(spec,eq,acct,targets,ntr) in enumerate(rows,1):
         pos=", ".join(f"{s} {targets[s]:+.0%}" for s in CONFIG["symbols"] if abs(targets[s])>=0.01) or "cash"
-        lines.append(f"| {i} | {spec['name']} | ${eq:,.2f} | {eq/INITIAL-1:+.2%} | ${acct['cash']:,.2f} | {pos} | {ntr} |")
+        r=risk.get(spec["id"],{}); exp=analytics.exposure(targets)
+        lines.append(f"| {i} | {spec['name']} | ${eq:,.2f} | ${eq-INITIAL:+,.2f} | {eq/INITIAL-1:+.2%} | "
+                     f"{r.get('max_drawdown',0):.2%} | ${r.get('fees',0):,.2f} | {exp['gross']:.0%} | "
+                     f"${acct['cash']:,.2f} | {pos} | {ntr} |")
     lines+=["","Prices: "+", ".join(f"{s} {prices[s]:,.4f}" for s in CONFIG["symbols"]),"",
+            "MaxDD = max drawdown from peak (incl. $5,000 start); Fees paid = cumulative simulated costs; "
+            "Gross = target gross exposure. Risk detail: python3 analytics.py. "
             "Pure paper simulation. No real orders, no leverage (FX 1x gross cap). Costs deducted. "
             "Price-based proxies of public ideas, not the named investors' formulas, no endorsement. Not investment advice."]
     os.makedirs(os.path.join(HERE,"reports"),exist_ok=True)
     open(os.path.join(HERE,"reports/latest.md"),"w",encoding="utf-8").write("\n".join(lines)+"\n")
     print("\n".join(lines))
-if __name__=="__main__": main()
+def check_config():
+    """Offline config sanity check: 10 unique strategies, symbols, fee."""
+    ids=[s["id"] for s in CONFIG["strategies"]]
+    assert len(ids)==10 and len(set(ids))==10, "need 10 unique strategies"
+    assert CONFIG["symbols"] and float(CONFIG["fee_bps"])>=0
+    for s in CONFIG["strategies"]: assert s.get("name") and s.get("type")
+    print(f"OK {CONFIG['name']}: 10 strategies x $5,000, {len(CONFIG['symbols'])} symbols, "
+          f"fee {CONFIG['fee_bps']}bps, allow_short={bool(CONFIG.get('allow_short'))}. Simulation only.")
+if __name__=="__main__":
+    if "--check" in sys.argv: check_config()
+    elif "--analytics" in sys.argv:
+        print(analytics.format_summary(analytics.summarize(),
+              {s["id"]:s["name"] for s in CONFIG["strategies"]}))
+    else: main()
