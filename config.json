@@ -116,6 +116,75 @@
         "top_n": 4,
         "gross": 0.85
       }
+    },
+    {
+      "id": "11-short-momentum",
+      "name": "11 做空动量多空 宏观ETF Short Momentum L/S",
+      "type": "momentum",
+      "allow_short": true,
+      "initial": 5000,
+      "params": {
+        "window": 50,
+        "mom": 20,
+        "top_n": 3,
+        "gross": 0.9
+      }
+    },
+    {
+      "id": "12-short-trend",
+      "name": "12 做空趋势多空 宏观ETF Short Trend L/S",
+      "type": "dual_ma",
+      "allow_short": true,
+      "initial": 5000,
+      "params": {
+        "fast": 20,
+        "slow": 60,
+        "gross": 0.9,
+        "min_score": 0.002
+      }
+    },
+    {
+      "id": "13-opt-long-call",
+      "name": "13 期权买Call趋势 Options Long Call $2,000",
+      "type": "opt_long_call",
+      "initial": 2000,
+      "params": {}
+    },
+    {
+      "id": "14-opt-long-put",
+      "name": "14 期权买Put做空方向 Options Long Put $2,000",
+      "type": "opt_long_put",
+      "initial": 2000,
+      "params": {}
+    },
+    {
+      "id": "15-opt-short-put-spread",
+      "name": "15 期权卖Put价差 Short Put Spread $2,000",
+      "type": "opt_short_put_spread",
+      "initial": 2000,
+      "params": {}
+    },
+    {
+      "id": "16-opt-short-call-spread",
+      "name": "16 期权卖Call价差做空 Short Call Spread $2,000",
+      "type": "opt_short_call_spread",
+      "initial": 2000,
+      "params": {}
+    },
+    {
+      "id": "17-opt-iron-condor",
+      "name": "17 期权铁鹰卖方 Iron Condor $2,000",
+      "type": "opt_iron_condor",
+      "initial": 2000,
+      "params": {}
+    },
+    {
+      "id": "18-opt-long-straddle",
+      "name": "18 期权买跨式 Long Straddle $2,000",
+      "type": "opt_long_straddle",
+      "initial": 2000,
+      "params": {}
     }
-  ]
+  ],
+  "options_symbol": "SPY"
 }

@@ -8,7 +8,7 @@ annualising would be misleading), best/worst step, fees paid and turnover.
 Also exposure helpers (gross/net/concentration) for target weights.
 Pure simulation analytics: no broker, no orders, no API key.
 Benchmark label for context only: SPY (not traded as a benchmark here).
-宏观派看总敞口与跨资产分散：单标的35%上限下，集中度高说明信号只指向一类资产。
+价值派看现金比例与集中度：现金高不等于落后，安全边际策略本就留现金。
 """
 from __future__ import annotations
 import csv, math, os
@@ -101,13 +101,14 @@ def exposure(weights):
         "effective_positions": round(1/hhi,2) if hhi else 0.0,
     }
 
-def summarize(ledger_path=None, trades_path=None, initial=INITIAL):
+def summarize(ledger_path=None, trades_path=None, initial=INITIAL, initials=None):
     """{strategy_id: equity_stats + trade stats}, from the CSV ledgers."""
     ledger=parse_ledger(ledger_path); trades=parse_trades(trades_path); out={}
     for sid,points in ledger.items():
-        stats=equity_stats([eq for _,eq in points],initial)
+        ini=(initials or {}).get(sid,initial)
+        stats=equity_stats([eq for _,eq in points],ini)
         stats.update(trades.get(sid,{"trades":0,"fees":0.0,"turnover_notional":0.0}))
-        stats["fee_drag"]=stats["fees"]/initial if initial else 0.0
+        stats["fee_drag"]=stats["fees"]/ini if ini else 0.0
         stats["last_time"]=points[-1][0] if points else ""
         out[sid]=stats
     return out
