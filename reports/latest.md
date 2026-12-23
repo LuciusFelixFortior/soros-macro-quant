@@ -1,21 +1,29 @@
 # Soros Macro Quant 宏观趋势十派模拟盘
 
-- Updated (UTC): 2026-12-23T08:31:07+00:00 | Runs: 7 | Inception: 2026-12-21T18:36:57.529862+00:00
-- 10 strategies x $5,000 paper. Leader: **2 德鲁肯米勒 Druckenmiller 集中趋势 $5,008.29**
+- Updated (UTC): 2026-12-23T16:00:34+00:00 | Runs: 8 | Inception: 2026-12-21T18:36:57.529862+00:00
+- 18 strategies paper (long/short $5,000, options $2,000). Leader by return: **2 德鲁肯米勒 Druckenmiller 集中趋势 $5,023.06**
 
 | # | Strategy | Equity | P&L | Return | MaxDD | Fees paid | Gross | Cash | Positions | Trades this run |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2 德鲁肯米勒 Druckenmiller 集中趋势 | $5,008.29 | $+8.29 | +0.17% | -0.05% | $2.45 | 70% | $1,497.55 | UUP +35%, VNQ +35% | 0 |
-| 2 | 9 威科夫 Wyckoff 吸筹代理 | $5,005.84 | $+5.84 | +0.12% | -0.05% | $4.90 | 70% | $1,492.92 | UUP +35%, VNQ +35% | 0 |
-| 3 | 4 都铎·琼斯 Tudor Jones 趋势跟踪 | $5,003.99 | $+3.99 | +0.08% | -0.07% | $3.15 | 90% | $496.85 | TLT +30%, UUP +30%, VNQ +30% | 0 |
-| 4 | 6 利弗莫尔 Livermore 关键点突破 | $5,000.00 | $+0.00 | +0.00% | 0.00% | $0.00 | 0% | $5,000.00 | cash | 0 |
-| 5 | 7 达瓦斯 Darvas 箱体突破 | $5,000.00 | $+0.00 | +0.00% | 0.00% | $0.00 | 0% | $5,000.00 | cash | 0 |
-| 6 | 3 罗杰斯 Rogers 商品周期 | $4,999.07 | $-0.93 | -0.02% | -0.02% | $1.23 | 35% | $3,248.78 | UUP +35% | 0 |
-| 7 | 8 欧奈尔 O'Neil 强势动量 | $4,999.07 | $-0.93 | -0.02% | -0.02% | $1.23 | 35% | $3,248.78 | UUP +35% | 0 |
-| 8 | 5 达利欧 Dalio 全天候风险平价代理 | $4,995.17 | $-4.83 | -0.10% | -0.13% | $3.82 | 83% | $828.00 | QQQ +13%, UUP +35%, VNQ +35% | 0 |
-| 9 | 1 索罗斯 Soros 反身性趋势 | $4,972.72 | $-27.28 | -0.55% | -0.56% | $7.32 | 70% | $1,471.39 | QQQ +35%, VNQ +35% | 0 |
-| 10 | 10 埃尔德 Elder 三重滤网代理 | $4,962.60 | $-37.40 | -0.75% | -0.75% | $6.09 | 35% | $3,225.27 | QQQ +35% | 0 |
+| 1 | 2 德鲁肯米勒 Druckenmiller 集中趋势 | $5,023.06 | $+23.06 | +0.46% | -0.05% | $2.45 | 70% | $1,497.55 | UUP +35%, VNQ +35% | 0 |
+| 2 | 9 威科夫 Wyckoff 吸筹代理 | $5,019.38 | $+19.38 | +0.39% | -0.05% | $6.13 | 35% | $3,249.77 | VNQ +35% | 1 |
+| 3 | 4 都铎·琼斯 Tudor Jones 趋势跟踪 | $5,016.18 | $+16.18 | +0.32% | -0.07% | $3.15 | 90% | $496.85 | TLT +30%, UUP +30%, VNQ +30% | 0 |
+| 4 | 5 达利欧 Dalio 全天候风险平价代理 | $5,011.36 | $+11.36 | +0.23% | -0.13% | $4.28 | 70% | $1,485.85 | UUP +35%, VNQ +35% | 1 |
+| 5 | 3 罗杰斯 Rogers 商品周期 | $5,004.67 | $+4.67 | +0.09% | -0.02% | $1.23 | 35% | $3,248.78 | UUP +35% | 0 |
+| 6 | 8 欧奈尔 O'Neil 强势动量 | $5,004.67 | $+4.67 | +0.09% | -0.02% | $1.23 | 35% | $3,248.78 | UUP +35% | 0 |
+| 7 | 6 利弗莫尔 Livermore 关键点突破 | $5,000.00 | $+0.00 | +0.00% | 0.00% | $0.00 | 0% | $5,000.00 | cash | 0 |
+| 8 | 7 达瓦斯 Darvas 箱体突破 | $5,000.00 | $+0.00 | +0.00% | 0.00% | $0.00 | 0% | $5,000.00 | cash | 0 |
+| 9 | 13 期权买Call趋势 Options Long Call $2,000 | $2,000.00 | $+0.00 | +0.00% | 0.00% | $0.00 | 0% | $2,000.00 | cash | 0 |
+| 10 | 14 期权买Put做空方向 Options Long Put $2,000 | $2,000.00 | $+0.00 | +0.00% | 0.00% | $0.00 | 0% | $2,000.00 | cash | 0 |
+| 11 | 15 期权卖Put价差 Short Put Spread $2,000 | $1,999.11 | $-0.89 | -0.04% | -0.04% | $0.89 | 0% | $2,017.69 | S0.40xput692, L0.40xput656 | 2 |
+| 12 | 16 期权卖Call价差做空 Short Call Spread $2,000 | $1,999.01 | $-0.99 | -0.05% | -0.05% | $0.99 | 0% | $2,022.66 | S0.40xcall765, L0.40xcall802 | 2 |
+| 13 | 12 做空趋势多空 宏观ETF Short Trend L/S | $4,996.85 | $-3.15 | -0.06% | -0.06% | $3.15 | 90% | $6,796.85 | SPY -9%, QQQ -9%, GLD -9%, TLT +9%, UUP +9%, EEM -9%, VNQ +9%, DBC -9%, FXE -9%, FXY -9% | 10 |
+| 14 | 11 做空动量多空 宏观ETF Short Momentum L/S | $4,996.85 | $-3.15 | -0.06% | -0.06% | $3.15 | 90% | $4,996.85 | SPY +15%, UUP +15%, VNQ +15%, DBC -15%, FXE -15%, FXY -15% | 6 |
+| 15 | 17 期权铁鹰卖方 Iron Condor $2,000 | $1,998.12 | $-1.88 | -0.09% | -0.09% | $1.88 | 0% | $2,040.36 | S0.40xput692, L0.40xput656, S0.40xcall765, L0.40xcall802 | 4 |
+| 16 | 18 期权买跨式 Long Straddle $2,000 | $1,995.76 | $-4.24 | -0.21% | -0.21% | $4.24 | 0% | $1,809.93 | L0.40xcall729, L0.40xput729 | 2 |
+| 17 | 1 索罗斯 Soros 反身性趋势 | $4,985.64 | $-14.36 | -0.29% | -0.56% | $8.54 | 35% | $3,216.03 | VNQ +35% | 1 |
+| 18 | 10 埃尔德 Elder 三重滤网代理 | $4,965.14 | $-34.86 | -0.70% | -0.75% | $8.53 | 35% | $3,226.49 | VNQ +35% | 2 |
 
-Prices: SPY 728.7000, QQQ 669.1900, GLD 329.6800, TLT 79.8800, UUP 29.6800, EEM 56.6900, VNQ 96.0600, DBC 28.6500, FXE 98.7900, FXY 56.6600
+Prices: SPY 728.8950, QQQ 671.1050, GLD 327.5670, TLT 79.8550, UUP 29.7750, EEM 56.3100, VNQ 96.5600, DBC 28.2400, FXE 98.5000, FXY 56.5800
 
-MaxDD = max drawdown from peak (incl. $5,000 start); Fees paid = cumulative simulated costs; Gross = target gross exposure. Risk detail: python3 analytics.py. Pure paper simulation. No real orders, no leverage (FX 1x gross cap). Costs deducted. Price-based proxies of public ideas, not the named investors' formulas, no endorsement. Not investment advice.
+MaxDD = max drawdown from peak (incl. start); Fees paid = cumulative simulated costs; Gross = target gross exposure. Risk detail: python3 analytics.py. Pure paper simulation. No real orders, no API key. Shorts capped, 1%/yr borrow proxy; options are synthetic Black-Scholes (realized vol, fractional contracts, defined-risk short spreads only, no naked short options). Live shorting gate remains IBKR margin equity >= $2,000 + explicit authorization. Costs deducted. Price-based proxies of public ideas, not the named investors' formulas, no endorsement. Not investment advice.

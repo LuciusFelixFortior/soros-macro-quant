@@ -1,14 +1,14 @@
 {
   "inception": "2026-12-21T18:36:57.529862+00:00",
-  "runs": 7,
+  "runs": 8,
   "accounts": {
     "01-soros": {
-      "cash": 1471.3925527349113,
+      "cash": 3216.029265089778,
       "positions": {
-        "VNQ": 18.326526337836423,
-        "QQQ": 2.6014689408130383
+        "VNQ": 18.326526337836423
       },
-      "last_equity": 4972.72
+      "last_equity": 4985.64,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "02-druckenmiller": {
       "cash": 1497.5500000000002,
@@ -16,14 +16,16 @@
         "UUP": 58.972198820556024,
         "VNQ": 18.326526337836423
       },
-      "last_equity": 5008.29
+      "last_equity": 5023.06,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "03-rogers": {
       "cash": 3248.775,
       "positions": {
         "UUP": 58.972198820556024
       },
-      "last_equity": 4999.07
+      "last_equity": 5004.67,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "04-tudor-jones": {
       "cash": 496.8499999999999,
@@ -32,49 +34,224 @@
         "UUP": 50.54759898904802,
         "VNQ": 15.708451146716934
       },
-      "last_equity": 5003.99
+      "last_equity": 5016.18,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "05-dalio": {
-      "cash": 828.0048076433794,
+      "cash": 1485.8484117398357,
       "positions": {
         "UUP": 58.972198820556024,
-        "VNQ": 18.326526337836423,
-        "QQQ": 0.9809261102040486
+        "VNQ": 18.326526337836423
       },
-      "last_equity": 4995.17
+      "last_equity": 5011.36,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "06-livermore": {
       "cash": 5000.0,
       "positions": {},
-      "last_equity": 5000.0
+      "last_equity": 5000.0,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "07-darvas": {
       "cash": 5000.0,
       "positions": {},
-      "last_equity": 5000.0
+      "last_equity": 5000.0,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "08-oneil": {
       "cash": 3248.775,
       "positions": {
         "UUP": 58.972198820556024
       },
-      "last_equity": 4999.07
+      "last_equity": 5004.67,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "09-wyckoff": {
-      "cash": 1492.9199023652384,
+      "cash": 3249.7715965919615,
       "positions": {
-        "VNQ": 18.326526337836423,
-        "UUP": 59.0455869646695
+        "VNQ": 18.326526337836423
       },
-      "last_equity": 5005.84
+      "last_equity": 5019.38,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
     },
     "10-elder": {
-      "cash": 3225.267334183095,
+      "cash": 3226.487903602854,
       "positions": {
-        "QQQ": 2.5961793410199046
+        "VNQ": 18.005920617164357
       },
-      "last_equity": 4962.6
+      "last_equity": 4965.14,
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00"
+    },
+    "11-short-momentum": {
+      "cash": 4996.85,
+      "positions": {
+        "SPY": 1.0289547877266274,
+        "UUP": 25.188916876574307,
+        "VNQ": 7.767191383595692,
+        "DBC": -26.558073654390935,
+        "FXE": -7.614213197969543,
+        "FXY": -13.255567338282079
+      },
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00",
+      "last_equity": 4996.85
+    },
+    "12-short-trend": {
+      "cash": 6796.850000000004,
+      "positions": {
+        "SPY": -0.6173728726359764,
+        "QQQ": -0.6705359071978304,
+        "GLD": -1.373764756523093,
+        "TLT": 5.635213825057917,
+        "UUP": 15.113350125944585,
+        "EEM": -7.991475759190196,
+        "VNQ": 4.660314830157415,
+        "DBC": -15.934844192634563,
+        "FXE": -4.568527918781726,
+        "FXY": -7.953340402969247
+      },
+      "last_borrow_ts": "2026-12-23T16:00:34+00:00",
+      "last_equity": 4996.85
+    },
+    "13-opt-long-call": {
+      "cash": 2000.0,
+      "positions": {},
+      "options": [],
+      "last_equity": 2000.0
+    },
+    "14-opt-long-put": {
+      "cash": 2000.0,
+      "positions": {},
+      "options": [],
+      "last_equity": 2000.0
+    },
+    "15-opt-short-put-spread": {
+      "cash": 2017.6926205333316,
+      "positions": {},
+      "options": [
+        {
+          "symbol": "SPY",
+          "kind": "put",
+          "side": -1,
+          "strike": 692.4502,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 3.8721,
+          "multiplier": 13.719397169688364
+        },
+        {
+          "symbol": "SPY",
+          "kind": "put",
+          "side": 1,
+          "strike": 656.0055,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 0.4856,
+          "multiplier": 13.719397169688364
+        }
+      ],
+      "last_equity": 1999.11
+    },
+    "16-opt-short-call-spread": {
+      "cash": 2022.6631016031795,
+      "positions": {},
+      "options": [
+        {
+          "symbol": "SPY",
+          "kind": "call",
+          "side": -1,
+          "strike": 765.3397,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 5.3929,
+          "multiplier": 13.719397169688364
+        },
+        {
+          "symbol": "SPY",
+          "kind": "call",
+          "side": 1,
+          "strike": 801.7845,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 1.0822,
+          "multiplier": 13.719397169688364
+        }
+      ],
+      "last_equity": 1999.01
+    },
+    "17-opt-iron-condor": {
+      "cash": 2040.355722136511,
+      "positions": {},
+      "options": [
+        {
+          "symbol": "SPY",
+          "kind": "put",
+          "side": -1,
+          "strike": 692.4502,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 3.8721,
+          "multiplier": 13.719397169688364
+        },
+        {
+          "symbol": "SPY",
+          "kind": "put",
+          "side": 1,
+          "strike": 656.0055,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 0.4856,
+          "multiplier": 13.719397169688364
+        },
+        {
+          "symbol": "SPY",
+          "kind": "call",
+          "side": -1,
+          "strike": 765.3397,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 5.3929,
+          "multiplier": 13.719397169688364
+        },
+        {
+          "symbol": "SPY",
+          "kind": "call",
+          "side": 1,
+          "strike": 801.7845,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 1.0822,
+          "multiplier": 13.719397169688364
+        }
+      ],
+      "last_equity": 1998.12
+    },
+    "18-opt-long-straddle": {
+      "cash": 1809.93016288736,
+      "positions": {},
+      "options": [
+        {
+          "symbol": "SPY",
+          "kind": "call",
+          "side": 1,
+          "strike": 728.895,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 18.1278,
+          "multiplier": 13.719397169688364
+        },
+        {
+          "symbol": "SPY",
+          "kind": "put",
+          "side": 1,
+          "strike": 728.895,
+          "contracts": 0.4,
+          "expiry": "2027-01-22T16:00:34+00:00",
+          "entry_premium": 15.7354,
+          "multiplier": 13.719397169688364
+        }
+      ],
+      "last_equity": 1995.76
     }
   },
-  "last_run": "2026-12-23T08:31:07+00:00"
+  "last_run": "2026-12-23T16:00:34+00:00"
 }
