@@ -177,3 +177,5 @@ time,strategy,symbol,shares,price,amount,fee
 2026-12-31T19:03:25+00:00,11-short-momentum,VNQ,-7.76719138,94.805,-736.37,0.5155
 2026-12-31T19:03:25+00:00,15-opt-short-put-spread,SPY:put692.45:signal-off,0.4,3.7126,-20.37,0.6675
 2026-12-31T19:03:25+00:00,15-opt-short-put-spread,SPY:put656.01:signal-off,-0.4,0.3165,1.74,0.2947
+2027-01-01T00:40:48+00:00,15-opt-short-put-spread,SPY:put687.24:open,-0.39,3.6446,19.65,0.4268
+2027-01-01T00:40:48+00:00,15-opt-short-put-spread,SPY:put651.07:open,0.39,0.4307,-2.32,0.4268
